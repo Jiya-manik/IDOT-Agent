@@ -1,4 +1,4 @@
-import crypto from 'crypto';
+import crypto from 'node:crypto';
 import { enforceSafetyOnAction, TaskStep } from '@idot-agent/shared';
 import type { GeminiPlanOutput } from './geminiVision.js';
 import type { IPrivacySettings } from '../models/PrivacySettings.js';

@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
-import crypto from 'crypto';
+import crypto from 'node:crypto';
 import helmet from 'helmet';
 import cors from 'cors';
 import { env } from '../config/env.js';

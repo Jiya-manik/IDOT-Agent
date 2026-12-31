@@ -1,4 +1,4 @@
-import http from 'http';
+import http from 'node:http';
 import { createApp } from './app.js';
 import { connectDatabase, disconnectDatabase } from './config/db.js';
 import { env, getMissingConfig } from './config/env.js';

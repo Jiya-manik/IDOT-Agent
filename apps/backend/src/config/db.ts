@@ -1,5 +1,5 @@
-import dns from 'dns';
-import mongoose from 'mongoose';
+import dns from 'node:dns';
+import mongoose, { type ConnectOptions } from 'mongoose';
 
 let isConnecting = false;
 
@@ -18,11 +18,12 @@ export async function connectDatabase(uri: string): Promise<boolean> {
   isConnecting = true;
   try {
     mongoose.set('strictQuery', true);
+    const baseOptions: ConnectOptions = {
+      serverSelectionTimeoutMS: 8000,
+      autoIndex: true,
+    };
     try {
-      await mongoose.connect(uri, {
-        serverSelectionTimeoutMS: 8000,
-        autoIndex: true,
-      });
+      await mongoose.connect(uri, baseOptions);
     } catch (firstErr) {
       const msg = firstErr instanceof Error ? firstErr.message : String(firstErr);
       // On Windows, Node's c-ares resolver can default to 127.0.0.1 and refuse SRV lookups
@@ -30,10 +31,11 @@ export async function connectDatabase(uri: string): Promise<boolean> {
       if (uri.startsWith('mongodb+srv://') && /querySrv\s+(ECONNREFUSED|ENOTFOUND|ETIMEOUT)/i.test(msg)) {
         console.warn('[DB] Local DNS refused mongodb+srv SRV lookup; retrying via fallback public DNS (8.8.8.8, 1.1.1.1).');
         dns.setServers(['8.8.8.8', '1.1.1.1']);
-        await mongoose.connect(uri, {
+        const retryOptions: ConnectOptions = {
           serverSelectionTimeoutMS: 10000,
           autoIndex: true,
-        });
+        };
+        await mongoose.connect(uri, retryOptions);
       } else {
         throw firstErr;
       }

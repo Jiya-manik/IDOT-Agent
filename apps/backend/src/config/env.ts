@@ -1,4 +1,4 @@
-import crypto from 'crypto';
+import crypto from 'node:crypto';
 import dotenv from 'dotenv';
 import { z } from 'zod';
 
@@ -43,7 +43,7 @@ export const env = {
 let ephemeralDevJwtSecret: string | null = null;
 
 export function getJwtSecret(): string {
-  const configured = process.env.JWT_SECRET?.trim() ?? '';
+  const configured = (process.env.JWT_SECRET ?? '').trim();
   const isProd = process.env.NODE_ENV === 'production' || env.isProduction;
 
   if (isProd) {
