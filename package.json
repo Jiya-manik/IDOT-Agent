@@ -1,0 +1,32 @@
+{
+  "name": "idot-agent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "IDOT-Agent — Privacy-Preserving Browser-Based Vision Agent",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run build --workspace=@idot-agent/shared && concurrently -n \"backend,frontend\" -c \"blue,magenta\" \"npm run dev --workspace=@idot-agent/backend\" \"npm run dev --workspace=@idot-agent/frontend\"",
+    "dev:backend": "npm run dev --workspace=@idot-agent/backend",
+    "dev:frontend": "npm run dev --workspace=@idot-agent/frontend",
+    "build": "npm run build --workspace=@idot-agent/shared && npm run build --workspace=@idot-agent/backend && npm run build --workspace=@idot-agent/frontend && npm run build --workspace=@idot-agent/extension",
+    "build:shared": "npm run build --workspace=@idot-agent/shared",
+    "build:backend": "npm run build --workspace=@idot-agent/backend",
+    "build:frontend": "npm run build --workspace=@idot-agent/frontend",
+    "build:extension": "npm run build --workspace=@idot-agent/extension",
+    "typecheck": "npm run typecheck --workspace=@idot-agent/shared && npm run typecheck --workspace=@idot-agent/backend && npm run typecheck --workspace=@idot-agent/frontend && npm run typecheck --workspace=@idot-agent/extension",
+    "test": "npm run test --workspace=@idot-agent/shared && npm run test --workspace=@idot-agent/backend && npm run test --workspace=@idot-agent/extension",
+    "test:e2e": "playwright test",
+    "clean": "node -e \"const fs=require('fs');['packages/shared/dist','apps/backend/dist','apps/frontend/dist','apps/extension/dist'].forEach(p=>fs.rmSync(p,{recursive:true,force:true}))\""
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.51.1",
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
